@@ -34,8 +34,16 @@ def create_table():
             conn.commit()
 
 
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+
 def save_to_db(books):
     create_table()
+    inserted_count = 0
+    skipped_count = 0
+    
     with get_db_connection() as conn:
         with conn.cursor() as cur:
             for title, price, url in books:
@@ -47,6 +55,15 @@ def save_to_db(books):
                         """),
                         (title, price, url)
                     )
+                    
+                    if cur.rowcount == 1:
+                        inserted_count += 1
+                    else:
+                        skipped_count += 1
+
                 except Exception as e:
-                    print(f"Failed to insert book {title}. Error: {e}")
+                    logging.error(f"Failed to insert book {title}. Error: {e}")
+            
             conn.commit()
+
+    logging.info(f"Inserted: {inserted_count}, Skipped: {skipped_count}")
