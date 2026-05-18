@@ -12,3 +12,8 @@
 - Environment variables in .env (never hardcode credentials)
 - Always use context managers for database connections
 - Keep error handling explicit
+
+## YAML rules
+- When modifying docker-compose.yml always rewrite the entire file, never partial edits
+- Validate indentation carefully — YAML is whitespace sensitive
+- After any change to docker-compose.yml show the full file content for review before applying
